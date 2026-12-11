@@ -296,8 +296,8 @@ function synchronizeForm() {
   $("#intelligent-custom").hidden = fields.network_preset.value !== "custom";
 }
 
-function showLink(invite) {
-  const url = new URL("/", location.origin);
+function showLink(invite, purpose) {
+  const url = new URL(purpose === "drill" ? "/security-handset" : "/", location.origin);
   url.hash = new URLSearchParams({launch: invite.token}).toString();
   $("#launch-url").value = url.href;
   $("#open-link").href = url.href;
@@ -361,7 +361,7 @@ form.addEventListener("submit", async (event) => {
         if (/^(network_|alert_|transition_policy$|forced_state$|interruption_every$)/.test(name)) delete spec[name];
       }
     }
-    showLink(await api("invite", spec));
+    showLink(await api("invite", spec), spec.purpose);
   }
   catch (error) { $("#launch-message").textContent = error.message; }
   finally { submit.disabled = false; }

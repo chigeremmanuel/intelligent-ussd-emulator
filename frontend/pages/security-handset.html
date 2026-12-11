@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5ef">
+  <title>Luma Relay · Security drill</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/handset.js"></script>
+</head>
+<body class="participant">
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Luma Relay</span></div>
+    <label class="language"><span data-text="language">Language</span>
+      <select id="language" aria-label="Language">
+        <option value="en">English</option><option value="rw">Ikinyarwanda</option>
+      </select>
+    </label>
+  </header>
+  <main class="participant-layout">
+    <section class="task">
+      <p class="eyebrow" data-text="lab">USSD research simulator</p>
+      <h1 data-text="heading">Send money by USSD</h1>
+      <p class="intro" data-text="description">Use the handset to complete a fictional mobile-money transfer.</p>
+      <p id="study-position" hidden></p>
+      <div class="task-card">
+        <h2>Controlled security drill</h2>
+        <p>Use only fictional transactions. The researcher supplies setup information separately. No PIN entry by the observer.</p>
+        <span id="task-recipient" hidden></span><span id="task-amount" hidden></span>
+      </div>
+      <section id="study-feedback" class="task-card" hidden><h2 data-text="feedback_heading">Post-task feedback</h2><p data-text="feedback_intro">Rate this task from 1 to 5. You may skip the questions.</p><form id="study-feedback-form">
+      <label><span data-text="feedback_ease">Ease (1 very difficult, 5 very easy)</span><select name="ease" required></select></label>
+      <label><span data-text="feedback_pressure">Time pressure (1 none, 5 extreme)</span><select name="pressure" required></select></label>
+      <label><span data-text="feedback_confidence">Confidence (1 very low, 5 very high)</span><select name="confidence" required></select></label>
+      <button class="button primary" type="submit" data-text="feedback_submit">Save and continue</button><button class="button quiet" id="feedback-skip" type="button" data-text="feedback_skip">Skip and continue</button></form><p id="feedback-message" role="status"></p></section>
+    </section>
+    <section class="phone" id="phone" aria-label="USSD handset">
+      <div class="earpiece" aria-hidden="true"></div>
+      <div class="display">
+        <div class="display-bar">
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>LUMA RELAY</span>
+          <span class="battery" aria-hidden="true"></span>
+        </div>
+        <div class="display-content">
+          <p id="screen-message" role="status" aria-live="polite">Dial a service code</p>
+          <p id="screen-notice" class="screen-notice" role="status"></p>
+          <form id="reply-form" autocomplete="off">
+            <label for="digits" id="digits-label" class="sr-only">Service code</label>
+            <input type="text" id="digits" inputmode="none" autocomplete="off" spellcheck="false" maxlength="24">
+          </form>
+          <p id="technical" class="technical" hidden></p>
+        </div>
+      </div>
+      <div class="phone-actions">
+        <button class="action action-send" id="send" type="button"><span class="action-symbol" aria-hidden="true">●</span><span id="send-label">Call</span></button>
+        <button class="action action-back" id="backspace" type="button" aria-label="Backspace">⌫</button>
+        <button class="action action-end" id="end" type="button"><span class="action-symbol" aria-hidden="true">■</span><span id="end-label">Clear</span></button>
+      </div>
+      <div class="keypad" id="keypad" aria-label="Numeric keypad">
+        <button type="button" data-key="1">1<small aria-hidden="true">&nbsp;</small></button>
+        <button type="button" data-key="2">2<small aria-hidden="true">ABC</small></button>
+        <button type="button" data-key="3">3<small aria-hidden="true">DEF</small></button>
+        <button type="button" data-key="4">4<small aria-hidden="true">GHI</small></button>
+        <button type="button" data-key="5">5<small aria-hidden="true">JKL</small></button>
+        <button type="button" data-key="6">6<small aria-hidden="true">MNO</small></button>
+        <button type="button" data-key="7">7<small aria-hidden="true">PQRS</small></button>
+        <button type="button" data-key="8">8<small aria-hidden="true">TUV</small></button>
+        <button type="button" data-key="9">9<small aria-hidden="true">WXYZ</small></button>
+        <button type="button" data-key="*">*<small aria-hidden="true">&nbsp;</small></button>
+        <button type="button" data-key="0">0<small aria-hidden="true">+</small></button>
+        <button type="button" data-key="#">#<small aria-hidden="true">&nbsp;</small></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
