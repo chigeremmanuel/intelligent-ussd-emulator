@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "provenance": "engineering_prototype_only",
+  "source_profile_status": "provisional_source_unverified",
+  "source_profile_sha256": "7c7fa482c316ff6641546fbe4fc875aa60c3ea782baf171e8352288b0b2af5ff",
+  "independent_validation": "not_performed",
+  "operations": [
+    "initial_response_s",
+    "command_1_s",
+    "command_2_s",
+    "command_3_s",
+    "command_4_s",
+    "command_5_s"
+  ],
+  "traces_ms": [
+    [
+      1880.0,
+      590.0,
+      540.0,
+      500.0,
+      510.0,
+      490.0
+    ],
+    [
+      1640.0,
+      740.0,
+      580.0,
+      530.0,
+      530.0,
+      560.0
+    ],
+    [
+      1910.0,
+      580.0,
+      550.0,
+      550.0,
+      440.0,
+      360.0
+    ],
+    [
+      1820.0,
+      670.0,
+      590.0,
+      450.0,
+      570.0,
+      370.0
+    ],
+    [
+      1920.0,
+      720.0,
+      610.0,
+      560.0,
+      500.0,
+      500.0
+    ]
+  ],
+  "reference": {
+    "initial_response_s": {
+      "median_ms": 1880.0,
+      "max_ms": 1920.0,
+      "min_ms": 1640.0,
+      "n": 5
+    },
+    "command_1_s": {
+      "median_ms": 670.0,
+      "max_ms": 740.0,
+      "min_ms": 580.0,
+      "n": 5
+    },
+    "command_2_s": {
+      "median_ms": 580.0,
+      "max_ms": 610.0,
+      "min_ms": 540.0,
+      "n": 5
+    },
+    "command_3_s": {
+      "median_ms": 530.0,
+      "max_ms": 560.0,
+      "min_ms": 450.0,
+      "n": 5
+    },
+    "command_4_s": {
+      "median_ms": 510.0,
+      "max_ms": 570.0,
+      "min_ms": 440.0,
+      "n": 5
+    },
+    "command_5_s": {
+      "median_ms": 490.0,
+      "max_ms": 560.0,
+      "min_ms": 360.0,
+      "n": 5
+    }
+  },
+  "controlled_delay_ms": 1500,
+  "ewma_alpha": 0.3,
+  "states": [
+    "normal",
+    "degraded",
+    "severe"
+  ],
+  "initial_state": "normal",
+  "transition_matrix": [
+    [
+      0.9,
+      0.09,
+      0.01
+    ],
+    [
+      0.25,
+      0.65,
+      0.1
+    ],
+    [
+      0.1,
+      0.35,
+      0.55
+    ]
+  ],
+  "scenarios": {
+    "normal": {
+      "multiplier": 1.0,
+      "interruption_probability_per_request": 0.001
+    },
+    "degraded": {
+      "multiplier": 2.0,
+      "interruption_probability_per_request": 0.01
+    },
+    "severe": {
+      "multiplier": 4.0,
+      "interruption_probability_per_request": 0.05
+    }
+  },
+  "scenario_provenance": "assumed_not_learned",
+  "bank_timeout_model": {
+    "provenance": "synthetic_only",
+    "target": "final session_status == timeout",
+    "service_types": [
+      "airtime",
+      "balance",
+      "bills",
+      "transfer"
+    ],
+    "coefficients": [
+      -0.44122941939451626,
+      -0.4381243350804084,
+      -0.4385856093252279,
+      -0.43726702216599306
+    ],
+    "intercept": -1.7554960000473125,
+    "train_prevalence": 0.10019550749445395,
+    "validation_gate_pass": false,
+    "operational_use": "disabled; no empirical human or network failure prediction"
+  },
+  "synthetic_models": {
+    "label": {
+      "features": [
+        "log_delay_over_1000",
+        "positive_log_delay",
+        "signal_strength_anomaly",
+        "unexpected_ussd_response"
+      ],
+      "coefficients": [
+        -1.520343365980422,
+        4.443177507587354,
+        0.6769606200286234,
+        1.4152036093761813
+      ],
+      "intercept": -2.2754642923046084,
+      "train_prevalence": 0.5985053267610113,
+      "validation_gate_pass": true,
+      "delay_range_ms": [
+        101.0,
+        30000.0
+      ],
+      "provenance": "synthetic_contemporaneous_cooccurrence_only"
+    },
+    "multiple_session_terminations": {
+      "features": [
+        "log_delay_over_1000",
+        "positive_log_delay",
+        "signal_strength_anomaly",
+        "unexpected_ussd_response"
+      ],
+      "coefficients": [
+        -0.4852256588646189,
+        1.0044519625982555,
+        0.18301930363605037,
+        0.5390122147682994
+      ],
+      "intercept": -2.105402268582217,
+      "train_prevalence": 0.2432819208141199,
+      "validation_gate_pass": true,
+      "delay_range_ms": [
+        101.0,
+        30000.0
+      ],
+      "provenance": "synthetic_contemporaneous_cooccurrence_only"
+    }
+  },
+  "limitations": [
+    "Five provisional reference traces; no real failure or congestion labels",
+    "Synthetic co-occurrence is not prospective risk",
+    "Risk per request is conditional on assumed interruption and configured deadline",
+    "Controlled mode never uses intelligent adaptation",
+    "No human-response prediction or real operator claims"
+  ]
+}

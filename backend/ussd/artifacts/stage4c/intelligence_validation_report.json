@@ -1,0 +1,24 @@
+{
+  "status": "prototype_only",
+  "reference_sessions": 5,
+  "reference_source_status": "provisional_source_unverified",
+  "independent_validation": "not_performed",
+  "synthetic_banking_rows": 2000000,
+  "synthetic_africa_rows": 10000,
+  "bank_signal_gate_pass": false,
+  "synthetic_model_gates": {
+    "label": true,
+    "multiple_session_terminations": true
+  },
+  "runtime_tests_passed": 17,
+  "runtime_tests_total": 17,
+  "real_time_application_testing": "not_performed",
+  "network_transition_and_fault_parameters": "assumed_not_learned",
+  "controlled_research_mode": "fixed_1500_ms_no_injected_failures",
+  "stage4b_remaining": [
+    "Verify source",
+    "Collect independent real USSD measurements",
+    "Validate and recalibrate",
+    "Assess deployment readiness"
+  ]
+}

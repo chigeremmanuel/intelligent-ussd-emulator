@@ -1,0 +1,75 @@
+{
+  "units": "ms",
+  "status": "provisional_source_unverified",
+  "models": {
+    "session_establishment": {
+      "empirical": {
+        "kind": "empirical",
+        "samples_ms": [
+          1880.0,
+          1640.0,
+          1910.0,
+          1820.0,
+          1920.0
+        ]
+      },
+      "lognormal": {
+        "kind": "lognormal",
+        "shape": 0.05815041288601863,
+        "scale_ms": 1830.9712972503658,
+        "loc_ms": 0.0
+      },
+      "gamma": {
+        "kind": "gamma",
+        "shape": 302.6863964435243,
+        "scale_ms": 6.059076395731549,
+        "loc_ms": 0.0
+      }
+    },
+    "menu_response": {
+      "empirical": {
+        "kind": "empirical",
+        "samples_ms": [
+          590.0,
+          740.0,
+          580.0,
+          670.0,
+          720.0,
+          540.0,
+          580.0,
+          550.0,
+          590.0,
+          610.0,
+          500.0,
+          530.0,
+          550.0,
+          450.0,
+          560.0,
+          510.0,
+          530.0,
+          440.0,
+          570.0,
+          500.0,
+          490.0,
+          560.0,
+          360.0,
+          370.0,
+          500.0
+        ]
+      },
+      "lognormal": {
+        "kind": "lognormal",
+        "shape": 0.1659046411185189,
+        "scale_ms": 536.3544070730534,
+        "loc_ms": 0.0
+      },
+      "gamma": {
+        "kind": "gamma",
+        "shape": 37.427814846047255,
+        "scale_ms": 14.523957709954567,
+        "loc_ms": 0.0
+      }
+    }
+  },
+  "fit_errors": []
+}

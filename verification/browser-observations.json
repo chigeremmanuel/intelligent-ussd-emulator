@@ -1,0 +1,122 @@
+{
+  "source": "Local Stage 5B browser smoke test. Developer-test handset input and fictional accounts only.",
+  "runs": [
+    {
+      "run": "browser-deadline",
+      "network_state_history": [
+        "normal"
+      ],
+      "measurements": [
+        {
+          "operation": "initial_response_s",
+          "network_state": "normal",
+          "reference_latency_ms": 1880.0,
+          "target_delay_ms": 1640.0,
+          "scheduled_delay_ms": 700,
+          "session_termination_risk": 1.0,
+          "actual_delay_ms": 723,
+          "response_delay_anomaly_score": null,
+          "infrastructure_degradation_score": null,
+          "result": "connection_deadline",
+          "transaction_status": null
+        }
+      ],
+      "recovery": {
+        "recoveries": 0,
+        "transitions": 0
+      }
+    },
+    {
+      "run": "browser-recovery",
+      "network_state_history": [
+        "severe",
+        "degraded",
+        "normal"
+      ],
+      "measurements": [
+        {
+          "operation": "initial_response_s",
+          "network_state": "severe",
+          "reference_latency_ms": 1880.0,
+          "target_delay_ms": 6560.0,
+          "scheduled_delay_ms": 6560,
+          "session_termination_risk": 0.05,
+          "actual_delay_ms": 6563,
+          "response_delay_anomaly_score": 90.18,
+          "infrastructure_degradation_score": 90.18,
+          "result": "delivered",
+          "transaction_status": "success"
+        },
+        {
+          "operation": "command_1_s",
+          "network_state": "severe",
+          "reference_latency_ms": 670.0,
+          "target_delay_ms": 2960.0,
+          "scheduled_delay_ms": 2960,
+          "session_termination_risk": 0.05,
+          "actual_delay_ms": 2972,
+          "response_delay_anomaly_score": 100.0,
+          "infrastructure_degradation_score": 95.81,
+          "result": "delivered",
+          "transaction_status": "success"
+        },
+        {
+          "operation": "command_2_s",
+          "network_state": "degraded",
+          "reference_latency_ms": 580.0,
+          "target_delay_ms": 1160.0,
+          "scheduled_delay_ms": 1160,
+          "session_termination_risk": 0.01,
+          "actual_delay_ms": 1172,
+          "response_delay_anomaly_score": 50.74,
+          "infrastructure_degradation_score": 84.98,
+          "result": "delivered",
+          "transaction_status": "success"
+        },
+        {
+          "operation": "command_3_s",
+          "network_state": "normal",
+          "reference_latency_ms": 530.0,
+          "target_delay_ms": 530.0,
+          "scheduled_delay_ms": 530,
+          "session_termination_risk": 0.001,
+          "actual_delay_ms": 539,
+          "response_delay_anomaly_score": 1.21,
+          "infrastructure_degradation_score": 68.34,
+          "result": "delivered",
+          "transaction_status": "success"
+        },
+        {
+          "operation": "command_4_s",
+          "network_state": "normal",
+          "reference_latency_ms": 510.0,
+          "target_delay_ms": 530.0,
+          "scheduled_delay_ms": 530,
+          "session_termination_risk": 0.001,
+          "actual_delay_ms": 555,
+          "response_delay_anomaly_score": 6.1,
+          "infrastructure_degradation_score": 54.6,
+          "result": "delivered",
+          "transaction_status": "success"
+        },
+        {
+          "operation": "command_5_s",
+          "network_state": "normal",
+          "reference_latency_ms": 490.0,
+          "target_delay_ms": 560.0,
+          "scheduled_delay_ms": 560,
+          "session_termination_risk": 0.001,
+          "actual_delay_ms": 568,
+          "response_delay_anomaly_score": 10.66,
+          "infrastructure_degradation_score": 43.98,
+          "result": "delivered",
+          "transaction_status": "success"
+        }
+      ],
+      "recovery": {
+        "recoveries": 2,
+        "transitions": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+target,model,tn,fp,fn,tp
+label,prevalence,0,1383,0,862
+label,portable_logistic,1077,306,158,704
+label,gradient_boosting_challenger,1109,274,157,705
+multiple_session_terminations,prevalence,1871,0,374,0
+multiple_session_terminations,portable_logistic,1831,40,334,40
+multiple_session_terminations,gradient_boosting_challenger,1850,21,355,19

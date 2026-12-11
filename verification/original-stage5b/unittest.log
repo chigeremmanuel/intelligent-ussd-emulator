@@ -1,0 +1,47 @@
+test_balanced_assignments_and_demographics_do_not_affect_timing (test_engine.EngineTests.test_balanced_assignments_and_demographics_do_not_affect_timing) ... ok
+test_cancellation_before_authorization_posts_nothing (test_engine.EngineTests.test_cancellation_before_authorization_posts_nothing) ... ok
+test_controlled_timeout_boundaries_and_visible_start (test_engine.EngineTests.test_controlled_timeout_boundaries_and_visible_start) ... ok
+test_gateway_application_and_overall_limits (test_engine.EngineTests.test_gateway_application_and_overall_limits) ... ok
+test_invalid_inputs_review_correction_and_pin_lock (test_engine.EngineTests.test_invalid_inputs_review_correction_and_pin_lock) ... ok
+test_invitation_owner_language_and_researcher_auth (test_engine.EngineTests.test_invitation_owner_language_and_researcher_auth) ... ok
+test_pending_and_immediate_failures_do_not_debit (test_engine.EngineTests.test_pending_and_immediate_failures_do_not_debit) ... ok
+test_pending_success_survives_restart_then_reverses_once (test_engine.EngineTests.test_pending_success_survives_restart_then_reverses_once) ... ok
+test_success_has_five_prompts_and_idempotent_ledger (test_engine.EngineTests.test_success_has_five_prompts_and_idempotent_ledger) ... ok
+test_trace_exhaustion_is_explicit (test_engine.EngineTests.test_trace_exhaustion_is_explicit) ... ok
+test_unattended_drill_logs_remaining_and_end (test_engine.EngineTests.test_unattended_drill_logs_remaining_and_end) ... ok
+test_unavailability_interruption_and_recovery_on_redial (test_engine.EngineTests.test_unavailability_interruption_and_recovery_on_redial) ... ok
+test_whole_reference_selection_and_evidence_based_replay (test_engine.EngineTests.test_whole_reference_selection_and_evidence_based_replay) ... ok
+test_nested_zip_and_checksum (test_engine.ModelTests.test_nested_zip_and_checksum) ... ok
+test_parametric_and_empirical_adapters_are_seeded (test_engine.ModelTests.test_parametric_and_empirical_adapters_are_seeded) ... ok
+test_rejects_invalid_values_and_units (test_engine.ModelTests.test_rejects_invalid_values_and_units) ... ok
+test_controlled_transfer_waits_for_every_operation_and_exports (test_http.HttpTests.test_controlled_transfer_waits_for_every_operation_and_exports) ... ok
+test_realistic_scheduler_applies_reference_latency (test_http.HttpTests.test_realistic_scheduler_applies_reference_latency) ... ok
+test_researcher_access_and_origin (test_http.HttpTests.test_researcher_access_and_origin) ... ok
+test_stage5b_authorized_diagnostics_and_export_bundle (test_http.HttpTests.test_stage5b_authorized_diagnostics_and_export_bundle) ... ok
+test_stage5b_concurrent_real_time_handsets (test_http.HttpTests.test_stage5b_concurrent_real_time_handsets) ... ok
+test_stage5b_real_time_plan_and_live_monitoring (test_http.HttpTests.test_stage5b_real_time_plan_and_live_monitoring) ... ok
+test_live_dial_pin_and_pending_wallet_checks (test_live_handset.LiveHandsetTests.test_live_dial_pin_and_pending_wallet_checks) ... ok
+test_manual_transfer_changes_balance_and_recent_transfers (test_live_handset.LiveHandsetTests.test_manual_transfer_changes_balance_and_recent_transfers) ... ok
+test_two_handsets_and_controlled_invitation_are_isolated (test_live_handset.LiveHandsetTests.test_two_handsets_and_controlled_invitation_are_isolated) ... ok
+test_artifact_lineage_and_model_evidence (test_stage5b.Stage5BTests.test_artifact_lineage_and_model_evidence) ... ok
+test_controlled_protocol_and_formal_record_isolation (test_stage5b.Stage5BTests.test_controlled_protocol_and_formal_record_isolation) ... ok
+test_forced_states_and_deterministic_targets (test_stage5b.Stage5BTests.test_forced_states_and_deterministic_targets) ... ok
+test_infrastructure_risk_and_early_deadlines (test_stage5b.Stage5BTests.test_infrastructure_risk_and_early_deadlines) ... ok
+test_intelligent_authorization_settles_after_session_disconnect (test_stage5b.Stage5BTests.test_intelligent_authorization_settles_after_session_disconnect) ... ok
+test_live_anomaly_degradation_and_alert_deduplication (test_stage5b.Stage5BTests.test_live_anomaly_degradation_and_alert_deduplication) ... ok
+test_missing_stage4c_profile_leaves_controlled_available (test_stage5b.Stage5BTests.test_missing_stage4c_profile_leaves_controlled_available) ... ok
+test_operations_idempotency_and_late_or_stale_actions (test_stage5b.Stage5BTests.test_operations_idempotency_and_late_or_stale_actions) ... ok
+test_persistent_markov_transitions_and_restart (test_stage5b.Stage5BTests.test_persistent_markov_transitions_and_restart) ... ok
+test_profile_validation_and_model_replacement (test_stage5b.Stage5BTests.test_profile_validation_and_model_replacement) ... ok
+test_runtime_exports_and_empty_denominators (test_stage5b.Stage5BTests.test_runtime_exports_and_empty_denominators) ... ok
+test_shared_network_concurrent_isolated_sessions (test_stage5b.Stage5BTests.test_shared_network_concurrent_isolated_sessions) ... ok
+test_synthetic_feature_abstention_and_advisory_use (test_stage5b.Stage5BTests.test_synthetic_feature_abstention_and_advisory_use) ... ok
+test_temporary_interruption_recovery_and_interruption_cadence (test_stage5b.Stage5BTests.test_temporary_interruption_recovery_and_interruption_cadence) ... ok
+test_unexpected_deadline_and_scheduling_overhead (test_stage5b.Stage5BTests.test_unexpected_deadline_and_scheduling_overhead) ... ok
+test_within_session_markov_extension_and_gradual_preset (test_stage5b.Stage5BTests.test_within_session_markov_extension_and_gradual_preset) ... ok
+test_within_session_script_and_recorded_replay (test_stage5b.Stage5BTests.test_within_session_script_and_recorded_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 17.296s
+
+OK

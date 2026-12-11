@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5ef">
+  <title>Luma Relay · Research console</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/researcher.js"></script>
+</head>
+<body class="researcher">
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Luma Relay</span></div>
+    <button class="button quiet" id="logout" hidden>Sign out</button>
+  </header>
+  <main class="console">
+    <section id="sign-in" class="panel signin-panel">
+      <p class="eyebrow">USSD research simulator</p>
+      <h1>Research console</h1>
+      <p>Enter the researcher password shown when the local server started.</p>
+      <form id="login-form">
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="form-message" role="status"></p>
+    </section>
+    <div id="console-content" hidden>
+      <header class="console-title">
+        <div><p class="eyebrow">USSD research simulator</p><h1>Network operations</h1></div>
+        <p class="live" id="connection" role="status">Connecting</p>
+      </header>
+      <nav class="console-nav" aria-label="Console sections">
+        <a href="#network-overview">Network intelligence</a>
+        <a href="#study-statistics">Study statistics</a>
+        <a href="#research-controls">Research controls</a>
+        <a href="#model-management">Models and security</a>
+      </nav>
+      <div class="metrics" aria-label="Live metrics">
+        <div><span>Active sessions</span><strong id="metric-active">—</strong></div>
+        <div><span>Recorded sessions</span><strong id="metric-sessions">—</strong></div>
+        <div><span>Pending payments</span><strong id="metric-pending">—</strong></div>
+        <div><span>Mean infrastructure delay</span><strong id="metric-delay">—</strong></div>
+      </div>
+      <section class="panel ops-panel" id="study-statistics"><div class="section-heading"><div><p class="eyebrow">Registered controlled study</p><h2>Participant and usability statistics</h2></div><button id="study-refresh" class="button quiet" type="button">Refresh</button></div>
+      <p class="muted">Only registered study trials. Practice, legacy invitations, pilots, drills and emulation excluded. Descriptive statistics, not independent-trial inference.</p>
+      <details><summary>Create a participant registration link</summary><form id="study-entry-form"><label class="checkbox"><input type="checkbox" required name="protocol"> I confirm the study protocol, eligibility, translations, and consent process have been approved for recruitment.</label><button type="submit" class="button primary">Create one-use registration link</button></form><label>Registration URL<input id="study-entry-url" readonly></label><p id="study-entry-message" role="status"></p></details>
+      <p id="study-status" role="status"></p><div id="study-metrics" class="metrics"></div>
+      <label>Breakdown<select id="study-dimension"><option value="timeout">Timeout</option><option value="experience_timeout">Experience × timeout</option><option value="age_timeout">Age × timeout</option><option value="age_experience_timeout">Age × experience × timeout</option><option value="position_timeout">Trial position × timeout</option><option value="language_timeout">Language × timeout</option><option value="order">Counterbalanced order</option></select></label>
+      <p class="muted">Closed attempts are the completion-rate denominator; unfinished and unstarted trials are shown separately. Correct recipient and amount required. Cells with small samples are exploratory.</p>
+      <div id="study-groups" class="table-scroll"></div>
+      <h3>Timing distribution and usability</h3><div id="study-timings" class="table-scroll"></div>
+      <h3>Five-trial moving averages by timeout</h3><p class="muted">Chronological closed trials within each timeout. Successful-time average uses successful trials in the window only. Early windows contain fewer than five trials.</p><label>Trend cohort<select id="study-trend-cohort"><option value="all">All participants</option><option value="experienced">Experienced</option><option value="less_experienced">Less experienced</option></select></label><div id="study-trends" class="ops-charts"></div>
+      <details open><summary>Prompt bottlenecks and errors</summary><div id="study-prompts" class="table-scroll"></div></details>
+      <details open><summary>Within-participant completion gains (percentage points)</summary><p class="muted">Only participants with all three trials closed. Compare 30→45 and 45→60 (diminishing returns), and 30→60 across experience groups. No significance tests or automatic recommendation.</p><div id="study-paired" class="table-scroll"></div></details>
+      <details><summary>Assigned trials and linked transaction records</summary><p class="muted">Includes unstarted assignments. Successful payment does not necessarily mean a correct transfer.</p><div id="study-records" class="table-scroll"></div></details><details><summary>Separate security drills — observed unattended exposure</summary><p class="muted">Only marked drill observations, not participant trials. Exposure duration is not a measure of successful unauthorized access. The drill protocol must be approved separately.</p><div id="study-drills" class="table-scroll"></div></details><details><summary>Outcomes, missing feedback and excluded records</summary><pre id="study-quality" class="ops-json"></pre></details>
+      </section>
+      <section class="panel ops-panel" id="network-overview" aria-labelledby="network-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">Stage 4C</p><h2 id="network-heading">Network intelligence</h2></div>
+          <label>Simulated network <select id="network-choice"><option value="">Most recent</option></select></label>
+        </div>
+        <p class="ops-context" id="network-context" role="status">Waiting for infrastructure telemetry.</p>
+        <div class="ops-score-grid">
+          <article><h3>Response delay anomaly</h3><strong id="score-anomaly">—</strong>
+            <p id="score-anomaly-note">Waiting for a completed infrastructure response.</p></article>
+          <article><h3>Session termination risk</h3><strong id="score-risk">—</strong>
+            <p id="score-risk-note">Conditional per-request scenario risk.</p></article>
+          <article><h3>Infrastructure degradation</h3><strong id="score-degradation">—</strong>
+            <p id="score-degradation-note">Waiting for completed infrastructure responses.</p></article>
+        </div>
+        <div class="ops-summary" id="network-performance"></div>
+        <details open>
+          <summary>Latency, trends and deadlines</summary>
+          <p class="muted plot-note" id="plot-empty">Charts populate after the first intelligent request.</p>
+          <div class="ops-charts" id="network-charts" hidden>
+            <figure><figcaption>Session establishment latency</figcaption><canvas data-plot="establish" aria-label="Session establishment latency"></canvas><p class="plot-description"></p></figure>
+            <figure><figcaption>Menu-response latency</figcaption><canvas data-plot="menu" aria-label="Menu-response latency"></canvas><p class="plot-description"></p></figure>
+            <figure><figcaption>Actual versus target latency</figcaption><canvas data-plot="comparison" aria-label="Actual and target latency"></canvas><p class="plot-description"></p></figure>
+            <figure><figcaption>Completed latency distribution</figcaption><canvas data-plot="distribution" aria-label="Completed latency distribution"></canvas><p class="plot-description"></p></figure>
+            <figure><figcaption>Network degradation over time</figcaption><canvas data-plot="degradation" aria-label="Network degradation over time"></canvas><p class="plot-description"></p></figure>
+            <figure><figcaption>Response anomaly history</figcaption><canvas data-plot="anomaly" aria-label="Response anomaly history"></canvas><p class="plot-description"></p></figure>
+            <figure><figcaption>Infrastructure deadline misses</figcaption><canvas data-plot="misses" aria-label="Infrastructure deadline misses"></canvas><p class="plot-description"></p></figure>
+          </div>
+        </details>
+        <details>
+          <summary>Network states, transitions and recovery</summary>
+          <div id="network-states" class="ops-states"></div>
+          <div class="ops-split">
+            <div><h3>Assumed transition matrix</h3><div id="state-matrix" class="table-scroll"></div></div>
+            <div><h3>Transition history</h3><div id="state-history" class="table-scroll"></div></div>
+          </div>
+          <p id="recovery-summary" class="muted"></p>
+          <details><summary>Scenario versions for this network</summary><pre id="scenario-history" class="ops-json"></pre></details>
+        </details>
+        <details>
+          <summary>Infrastructure requests and alerts</summary>
+          <div id="ops-requests" class="table-scroll"></div>
+          <div id="ops-alerts" class="table-scroll"></div>
+          <p id="ops-terminations" class="muted"></p>
+        </details>
+      </section>
+      <div class="console-grid" id="research-controls">
+        <section class="panel launch-panel">
+          <h2>Create session link</h2>
+          <form id="launch-form" class="launch-form">
+            <label>Mode
+              <select name="mode">
+                <option value="controlled">Controlled research</option>
+                <option value="realistic">Infrastructure emulation</option>
+                <option value="diagnostic">Replay and diagnostics</option>
+              </select>
+            </label>
+            <label>Purpose
+              <select name="purpose">
+                <option value="study">Participant study</option>
+                <option value="drill">Unattended-session drill</option>
+                <option value="demonstration">Demonstration</option>
+                <option value="pilot">Pilot</option>
+                <option value="developer_test">Developer test</option>
+              </select>
+            </label>
+            <label>Participant code <input name="subject" maxlength="32" pattern="[A-Za-z0-9_\-]{1,32}" autocomplete="off"></label>
+            <label>Prior USSD experience
+              <select name="experience">
+                <option value="unknown">Unspecified</option><option value="new">New user</option>
+                <option value="occasional">Occasional user</option><option value="frequent">Frequent user</option>
+              </select>
+            </label>
+            <label>Language
+              <select name="language">
+                <option value="">Participant chooses</option><option value="en">English</option><option value="rw">Ikinyarwanda</option>
+              </select>
+            </label>
+            <label>Response timeout
+              <select name="timeout">
+                <option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option>
+                <option value="balanced">Balanced blocks of three</option>
+              </select>
+            </label>
+            <p id="protocol-note" class="form-note">1,500 ms fixed delay. Same transfer task for every timeout condition.</p>
+            <fieldset id="scenario" class="scenario-grid" hidden>
+              <legend>Infrastructure scenario</legend>
+              <label>Network profile
+                <select name="profile">
+                  <option value="intelligent">Stage 4C intelligent network</option>
+                  <option value="reference">Reference trace replay</option>
+                  <option value="moderate">Moderate congestion</option>
+                  <option value="severe">Severe congestion</option>
+                  <option value="intermittent">Intermittent connectivity</option>
+                  <option value="unavailable">Service unavailable</option>
+                  <option value="custom">Custom scenario</option>
+                  <option value="fixture">Deterministic demonstration</option>
+                </select>
+              </label>
+              <label>Random seed <input type="number" name="seed" min="0" max="4294967295" step="1"></label>
+              <p class="form-note" id="scenario-note"></p>
+              <fieldset id="intelligent-settings" class="scenario-grid intelligent-settings">
+                <legend>Stage 4C network</legend>
+                <label>Network name <input name="network_name" value="lab" maxlength="36" pattern="[A-Za-z0-9_\-]{1,36}"></label>
+                <label>Scenario
+                  <select name="network_preset">
+                    <option value="automatic">Automatic Markov network</option>
+                    <option value="stable">Stable normal network</option>
+                    <option value="gradual">Gradually degrading network</option>
+                    <option value="degraded">Persistent degraded network</option>
+                    <option value="severe">Severe conditions</option>
+                    <option value="temporary">Temporary interruption</option>
+                    <option value="intermittent">Intermittent connectivity</option>
+                    <option value="recovery">Recovery from severe conditions</option>
+                    <option value="connection_deadline">Connection deadline exceeded</option>
+                    <option value="application_deadline">Application-response deadline exceeded</option>
+                    <option value="custom">Custom network scenario</option>
+                  </select>
+                </label>
+                <label>Transition timing
+                  <select name="transition_policy"><option value="session">At session start</option>
+                    <option value="request">Within sessions (assumed extension)</option></select>
+                </label>
+                <label id="force-state">Diagnostic state
+                  <select name="forced_state"><option value="">Use scenario</option>
+                    <option value="normal">Normal</option><option value="degraded">Degraded</option>
+                    <option value="severe">Severe</option></select>
+                </label>
+                <div id="intelligent-custom" class="scenario-grid scenario-full" hidden>
+                  <label>Override latency multiplier <input type="number" name="network_multiplier" min="0.05" max="20" step="any"></label>
+                  <label>Override interruption probability <input type="number" name="network_hazard" min="0" max="1" step="any"></label>
+                  <label>Interrupt every N requests <input type="number" name="interruption_every" min="0" max="10000" step="1"></label>
+                </div>
+                <details class="scenario-full">
+                  <summary>Transition matrix and alert thresholds</summary>
+                  <label>Transition matrix JSON (normal, degraded, severe)
+                    <textarea name="network_matrix" rows="3" placeholder="[[0.90,0.09,0.01],[0.25,0.65,0.10],[0.10,0.35,0.55]]"></textarea>
+                  </label>
+                  <div class="scenario-grid">
+                    <label>Elevated anomaly <input type="number" name="alert_elevated" min="0" max="100" step="any" placeholder="25"></label>
+                    <label>Severe anomaly <input type="number" name="alert_severe" min="0" max="100" step="any" placeholder="70"></label>
+                    <label>Degradation <input type="number" name="alert_degradation" min="0" max="100" step="any" placeholder="45"></label>
+                    <label>Scheduling overhead (ms) <input type="number" name="alert_overhead_ms" min="0" max="60000" step="any" placeholder="100"></label>
+                    <label>Interruption probability <input type="number" name="alert_interruption" min="0" max="1" step="any" placeholder="0.05"></label>
+                  </div>
+                </details>
+              </fieldset>
+              <div id="custom-fields" class="scenario-grid" hidden>
+                <label>Delay multiplier <input type="number" name="multiplier" value="1" min="0.05" max="20" step="0.05"></label>
+                <label>Interruption probability <input type="number" name="failure_rate" value="0" min="0" max="1" step="0.01"></label>
+                <label>Recovery delay (ms) <input type="number" name="recovery_ms" value="0" min="0" max="120000"></label>
+              </div>
+              <label>Overall limit (ms) <input type="number" name="overall_ms" value="180000" min="0" max="3600000"></label>
+              <label>Connection limit (ms) <input type="number" name="gateway_ms" value="8000" min="0" max="600000"></label>
+              <label>Application limit (ms) <input type="number" name="application_ms" value="6000" min="0" max="600000"></label>
+              <label>Payment outcome
+                <select name="payment"><option value="success">Successful</option><option value="failed">Failed</option>
+                  <option value="pending_success">Pending, then successful</option><option value="pending_failed">Pending, then failed</option>
+                </select>
+              </label>
+              <label>Pending settlement (ms) <input type="number" name="settlement_ms" value="4000" min="0" max="600000"></label>
+              <label>Reverse successful transfer after (ms) <input type="number" name="reversal_ms" value="0" min="0" max="600000"></label>
+              <p class="form-note">Limits and payment timing use scenario assumptions. A zero limit disables that limit. A zero reversal delay disables reversal.</p>
+            </fieldset>
+            <label id="diagnostic-option" class="checkbox" hidden><input type="checkbox" name="countdown"> Show handset countdown and technical details</label>
+            <button class="button primary" type="submit">Create link</button>
+          </form>
+          <div id="launch-output" class="launch-output" hidden>
+            <label>Handset link <input id="launch-url" readonly></label>
+            <div class="button-row">
+              <button class="button quiet" id="copy-link" type="button">Copy link</button>
+              <a class="button quiet" id="open-link" target="_blank" rel="noopener">Open handset</a>
+            </div>
+          </div>
+          <p id="launch-message" class="form-message" role="status"></p>
+        </section>
+        <div class="console-stack">
+          <section class="panel" aria-labelledby="cohort-heading">
+            <h2 id="cohort-heading">All study invitation outcomes (legacy view)</h2>
+            <p class="muted">Operational counts include unregistered invitations; use Registered controlled study above for the research analysis.</p>
+            <div id="cohorts" class="cohorts"></div>
+          </section>
+          <section class="panel" aria-labelledby="model-heading">
+            <h2 id="model-heading">Reference profile</h2>
+            <p class="model-status" id="model-status"></p>
+            <dl class="model-list" id="model-info"></dl>
+            <details>
+              <summary>Provenance and limitations</summary>
+              <div id="model-details"></div>
+            </details>
+          </section>
+        </div>
+      </div>
+      <section class="panel session-panel" aria-labelledby="session-heading">
+        <div class="section-heading">
+          <div><h2 id="session-heading">Handset sessions</h2><p class="muted">Latest 40 attempts. Inspect a session to see its timings, payment state and unattended drill controls.</p></div>
+          <form id="export-form" class="export-form">
+            <label class="sr-only" for="export-data">Export dataset</label>
+            <select id="export-data"><option value="sessions">Sessions</option><option value="events">Events</option>
+              <option value="operations">Operations</option><option value="payments">Payments</option><option value="ledger">Ledger</option>
+              <optgroup label="Registered research study"><option value="study_participants">Participants</option><option value="study_trials">Assigned trials</option><option value="study_feedback">Post-task feedback</option><option value="study_analysis">Joined trial analysis</option><option value="study_prompt_analysis">Prompt-level analysis</option><option value="study_summary">Descriptive statistics</option><option value="study_trends">Moving averages</option></optgroup>
+              <optgroup label="Stage 5B">
+                <option value="network_state_history">Network state history</option><option value="infrastructure_requests">Infrastructure requests</option>
+                <option value="intelligence_observations">Intelligence observations</option><option value="infrastructure_alerts">Alerts</option>
+                <option value="security_intelligence_results">Security diagnostics</option><option value="infrastructure_deadline_events">Infrastructure deadlines</option>
+                <option value="network_scenario_results">Scenario results</option><option value="model_provenance">Model provenance</option>
+                <option value="intelligence_configuration">Configuration</option><option value="runtime_performance_summary">Performance summary</option>
+                <option value="intelligence_integration_tests">Integration checks</option>
+              </optgroup>
+            </select>
+            <label class="sr-only" for="export-format">Export format</label>
+            <select id="export-format"><option value="csv">CSV</option><option value="json">JSON</option></select>
+            <button class="button quiet" type="submit">Download</button>
+            <button class="button quiet" id="download-bundle" type="button">Export ZIP</button>
+          </form>
+        </div>
+        <p id="session-message" class="form-message" role="status"></p>
+        <div class="table-scroll">
+          <table><thead><tr><th>Started</th><th>Participant</th><th>Mode</th><th>Timeout</th><th>State</th><th>Payment</th><th>Details</th></tr></thead>
+            <tbody id="session-list"></tbody></table>
+        </div>
+        <div id="session-detail" class="session-detail" hidden>
+          <div class="section-heading">
+            <h3 id="detail-title">Session details</h3>
+            <div class="button-row" id="detail-actions"></div>
+          </div>
+          <p id="detail-summary"></p>
+          <p class="form-message" id="detail-message" role="status"></p>
+          <div class="table-scroll">
+            <table><thead><tr><th>Operation</th><th>Target</th><th>Scheduled</th><th>Actual</th><th>Result</th></tr></thead>
+              <tbody id="detail-ops"></tbody></table>
+          </div>
+          <details><summary>Session state, payment, ledger and events</summary><pre id="detail-json"></pre></details>
+        </div>
+      </section>
+      <div class="console-grid" id="model-management">
+        <section class="panel" aria-labelledby="models-heading">
+          <h2 id="models-heading">Stage 4C model management</h2>
+          <p class="model-status" id="intelligence-model-status"></p>
+          <div id="intelligence-model-data"></div>
+          <details><summary>Synthetic evaluation and model versions</summary><div id="intelligence-evaluation" class="table-scroll"></div></details>
+          <form id="intelligence-import" class="ops-form">
+            <label>Replace active profile (Stage 4C JSON) <input id="intelligence-file" type="file" accept=".json,application/json" required></label>
+            <button class="button quiet" type="submit">Validate and activate</button>
+          </form>
+          <p class="form-message" id="intelligence-import-message" role="status"></p>
+        </section>
+        <section class="panel" aria-labelledby="security-heading">
+          <h2 id="security-heading">Security intelligence</h2>
+          <div id="security-feature-data"></div>
+          <p class="muted">Advisory synthetic co-occurrence. Live scoring requires compatible observations.</p>
+          <details>
+            <summary>Run a synthetic diagnostic</summary>
+            <form id="security-fixture" class="scenario-grid ops-form">
+              <label>Simulated observed delay (ms) <input name="delay_ms" type="number" min="1" max="600000" required></label>
+              <label>Simulated signal anomaly
+                <select name="signal" required><option value="">Select</option><option value="1">Present</option><option value="0">Absent</option></select>
+              </label>
+              <label>Simulated unexpected response
+                <select name="unexpected" required><option value="">Select</option><option value="1">Present</option><option value="0">Absent</option></select>
+              </label>
+              <button class="button quiet" type="submit">Score fixture</button>
+            </form>
+            <p class="form-message" id="security-message" role="status"></p>
+            <div id="synthetic-scores"></div>
+          </details>
+          <p class="muted" id="unattended-marks"></p>
+        </section>
+      </div>
+      <section class="panel event-panel" aria-labelledby="event-heading">
+        <h2 id="event-heading">Live event log</h2>
+        <div class="table-scroll">
+          <table><thead><tr><th>Time</th><th>Session</th><th>Event</th><th>Screen</th><th>Data</th></tr></thead>
+            <tbody id="events"></tbody></table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

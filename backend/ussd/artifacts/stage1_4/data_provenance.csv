@@ -1,0 +1,4 @@
+file,rows,columns,size_mb,sha256,source_url,provenance,permitted_use
+ghana_ussd_latency.csv,30,9,0.0,67fd622249a3a564c066a929d85213db9b8225071f03be886e8d2df4af74093e,https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2022/0512/Documents/Samuel%20Agyekum.pdf#page=9,provisional_transcription,candidate end-to-end latency only
+ussd_banking_logs.csv,2000000,11,242.25,ba0fd248924d0ce704843fa5dae6f0cc2058c1fc9d2df96d6049b97f0de65eb9,https://huggingface.co/datasets/electricsheepafrica/africa-synth-banking-ussd-banking-logs-nigeria,synthetic,engineering test scenarios only
+africa_ussd_sessions.csv,10000,98,3.23,403b1bbe423da6092f8c730b02a15ec17597442c12771e35844e9068d94dbed9,https://huggingface.co/datasets/electricsheepafrica/africa-ussd-session-hijack,synthetic,engineering stress scenarios only

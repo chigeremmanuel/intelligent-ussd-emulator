@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+data/
+
+verification/browser-study-smoke/
+
+# Private research data and credentials
+.env
+.env.*
+!.env.example
+.venv/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+backups/
+exports/
+verification/browser-runtime-exports.zip
+*.pem
+*.key

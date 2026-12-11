@@ -1,0 +1,21 @@
+{
+  "model_status": "provisional_source_unverified",
+  "source_verification": "pending_source_check",
+  "baseline_sessions": 5,
+  "active_training_sessions": 5,
+  "external_test_sessions": 0,
+  "independent_validation": "not_performed",
+  "calibration_updated": false,
+  "readiness": "prototype_only_pending_review",
+  "blockers": [
+    "End-to-end delays only; internal components not identifiable",
+    "No learned failure, congestion, or payment probabilities",
+    "No extrapolation to Rwanda operators",
+    "Successful complete traces only; no failure censoring model",
+    "Tail estimates unreliable with small samples",
+    "No independent validation"
+  ],
+  "synthetic_data_used_for_empirical_fit": false,
+  "metrics_file": "independent_validation_metrics.csv",
+  "controlled_experiment_delay_ms": 1500
+}

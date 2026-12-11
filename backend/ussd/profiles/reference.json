@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "status": "provisional_source_unverified",
+  "model_type": "empirical_session_replay",
+  "units": "ms",
+  "measurement_scope": "end_to_end_USSD_command_response",
+  "source": {
+    "label": "Ghana NCA provisional transcription",
+    "verification": "pending_source_check",
+    "session_count": 5,
+    "observation_count": 30,
+    "notebook": "ussd-infrastructure-performance-modelling.ipynb",
+    "notebook_sha256": "8f01a24b9c32fba64e2e43fedbb43290a0188f2695089ec7fc9a9e23226512f2",
+    "reconstruction": "Cell 2 complete rows in session order, seconds converted to milliseconds. Stage 4 saved report confirms default baseline was used."
+  },
+  "operation_order": ["initial_response_s", "command_1_s", "command_2_s", "command_3_s", "command_4_s", "command_5_s"],
+  "traces_ms": [
+    [1880, 590, 540, 500, 510, 490],
+    [1640, 740, 580, 530, 530, 560],
+    [1910, 580, 550, 550, 440, 360],
+    [1820, 670, 590, 450, 570, 370],
+    [1920, 720, 610, 560, 500, 500]
+  ],
+  "validation": {
+    "internal": "leave_one_session_out_on_provisional_baseline",
+    "independent": "not_performed",
+    "external_test_sessions": 0,
+    "fit_uses_external_test": false
+  },
+  "limitations": [
+    "Reconstructed from the executed notebook; original Stage 4 JSON and archive were unavailable.",
+    "Prototype only; no independent validation or Rwanda operator calibration.",
+    "Successful end-to-end traces only, with no component decomposition.",
+    "No measured congestion, interruption, reversal or payment settlement parameters."
+  ]
+}
