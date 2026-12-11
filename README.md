@@ -28,6 +28,7 @@ For an approved pilot/rehearsal use a separate database (`--db data/rehearsal.sq
 - `frontend/styles/`: shared CSS.
 - `frontend/locales/`: English and Kinyarwanda interface strings.
 - `tests/`: regression and HTTP tests.
+- `security/`: isolated security-drill QA, observation reconciliation, and study protocol.
 - `verification/`: test runner and evidence.
 - `docs/`: architecture and research readiness.
 - `data/`: local runtime database, generated on startup (not bundled).
@@ -100,3 +101,7 @@ The check runner executes Stage 5A regression, Stage 5B virtual-clock, and real-
 - [Requirements-to-test traceability matrix](verification/intelligence_integration_tests.csv)
 
 - [Frontend/backend separation and verification](docs/codebase-organization.md)
+
+## Security drill tools
+
+Unattended-session drill invitations use a dedicated handset page that withholds the practice task details from the observer. This is a research-interface measure for fictional local tests, not protection for a real banking or carrier service. The isolated backend runner and optional observer-data workflow are documented in [security/README.md](security/README.md). Use a separate database and output directory from participant studies.

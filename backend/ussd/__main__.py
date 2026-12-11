@@ -30,6 +30,7 @@ FRONTEND = PROJECT_ROOT / "frontend"
 # Preserve existing public URLs while keeping the frontend outside the backend.
 FRONTEND_ASSETS = {
     "index.html": "pages/index.html",
+    "security-handset.html": "pages/security-handset.html",
     "register.html": "pages/register.html",
     "register.js": "scripts/register.js",
     "study-dashboard.js": "scripts/study-dashboard.js",
@@ -124,6 +125,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.command == "GET":
             if path in ("/", "/live"):
                 return self._static("index.html")
+            if path == "/security-handset":
+                return self._static("security-handset.html")
             if path == "/register":
                 return self._static("register.html")
             if path == "/researcher":
